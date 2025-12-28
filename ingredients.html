@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ingredients — Fungtional Blends</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>.card { @apply rounded-3xl border bg-white shadow-lg; }</style>
+</head>
+<body class="min-h-screen bg-gradient-to-b from-amber-50 via-stone-50 to-white text-stone-900 font-display">
+  <header class="sticky top-0 z-40 border-b bg-white/70 backdrop-blur">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between">
+      <div class="flex items-center gap-2"><i data-lucide="leaf" class="w-5 h-5"></i><span class="font-semibold tracking-tight">Fungtional</span></div>
+      <nav class="hidden md:flex items-center gap-6 text-sm">
+        <a href="index.html" class="hover:opacity-70">Home</a>
+        <a href="benefits.html" class="hover:opacity-70">Benefits</a>
+        <a href="ingredients.html" class="hover:opacity-70">Ingredients</a>
+        <a href="how.html" class="hover:opacity-70">How to Use</a>
+        <a href="faq.html" class="hover:opacity-70">FAQ</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16">
+    <h1 class="text-3xl md:text-4xl font-bold tracking-tight">Ingredients</h1>
+    <p class="mt-3 text-stone-700">Made only with fruiting body extracts: no myceliated grain, no additives.</p>
+    <div id="ingredientsGrid" class="mt-8 grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+  </main>
+
+  <footer class="py-10 text-center text-xs text-stone-500">*These statements have not been evaluated by the FDA.</footer>
+
+  <script>
+    const CONFIG = {
+      ingredients: [
+        { name: "Lion's Mane", latin: 'Hericium erinaceus', benefit: 'Focus & cognition support' },
+        { name: 'Reishi', latin: 'Ganoderma lingzhi', benefit: 'Stress balance & calm' },
+        { name: 'Chaga', latin: 'Inonotus obliquus', benefit: 'Antioxidant support' },
+        { name: 'Cordyceps', latin: 'Cordyceps militaris', benefit: 'Sustained energy' },
+        { name: 'Turkey Tail', latin: 'Trametes versicolor', benefit: 'Immune support' },
+        { name: 'Shiitake', latin: 'Lentinula edodes', benefit: 'Overall wellness' },
+      ]
+    };
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const ingredientsGrid = document.getElementById('ingredientsGrid');
+      CONFIG.ingredients.forEach(ing => {
+        const card = document.createElement('div');
+        card.className = 'card p-6';
+        card.innerHTML = `
+          <h4 class="text-xl font-semibold">${ing.name}</h4>
+          <div class="text-xs uppercase tracking-wide text-stone-500">${ing.latin}</div>
+          <ul class="list-disc pl-5 text-sm text-stone-700 mt-3"><li>${ing.benefit}</li></ul>
+        `;
+        ingredientsGrid.appendChild(card);
+      });
+      if (window.lucide) window.lucide.createIcons();
+    });
+  </script>
+</body>
+</html>

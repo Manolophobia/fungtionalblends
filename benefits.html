@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Benefits — Fungtional Blends</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>.card { @apply rounded-3xl border bg-white shadow-lg; }</style>
+</head>
+<body class="min-h-screen bg-gradient-to-b from-amber-50 via-stone-50 to-white text-stone-900 font-display">
+  <header class="sticky top-0 z-40 border-b bg-white/70 backdrop-blur">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between">
+      <div class="flex items-center gap-2"><i data-lucide="leaf" class="w-5 h-5"></i><span class="font-semibold tracking-tight">Fungtional</span></div>
+      <nav class="hidden md:flex items-center gap-6 text-sm">
+        <a href="index.html" class="hover:opacity-70">Home</a>
+        <a href="benefits.html" class="hover:opacity-70">Benefits</a>
+        <a href="ingredients.html" class="hover:opacity-70">Ingredients</a>
+        <a href="how.html" class="hover:opacity-70">How to Use</a>
+        <a href="faq.html" class="hover:opacity-70">FAQ</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16">
+    <h1 class="text-3xl md:text-4xl font-bold tracking-tight">Benefits</h1>
+    <section class="mt-6">
+      <div id="benefitGrid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+    </section>
+  </main>
+
+  <footer class="py-10 text-center text-xs text-stone-500">*These statements have not been evaluated by the FDA.</footer>
+
+  <script>
+    // Same CONFIG subset needed for this page
+    const CONFIG = {
+      features: [
+        { icon: 'star', title: 'Clarity & Focus', desc: 'Lion’s Mane with Reishi for calm, clear momentum.' },
+        { icon: 'sun', title: 'Balanced Energy', desc: 'Cordyceps supports steady, jitter‑free energy.' },
+        { icon: 'shield', title: 'Immune Support', desc: 'Chaga + Turkey Tail bring beta‑glucan goodness.' },
+        { icon: 'leaf', title: 'Clean & Simple', desc: 'Organic extracts only. No sweeteners or fillers.' },
+      ]
+    };
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const benefitGrid = document.getElementById('benefitGrid');
+      CONFIG.features.forEach(f => {
+        const card = document.createElement('div');
+        card.className = 'card p-6';
+        card.innerHTML = `
+          <div class="flex items-center gap-3">
+            <i data-lucide="${f.icon}" class="w-5 h-5"></i>
+            <h3 class="text-lg font-semibold">${f.title}</h3>
+          </div>
+          <p class="mt-2 text-sm text-stone-700">${f.desc}</p>
+        `;
+        benefitGrid.appendChild(card);
+      });
+      if (window.lucide) window.lucide.createIcons();
+    });
+  </script>
+</body>
+</html>

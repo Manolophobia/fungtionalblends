@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Reviews — Fungtional Blends</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>.card { @apply rounded-3xl border bg-white shadow-lg; }</style>
+</head>
+<body class="min-h-screen bg-gradient-to-b from-amber-50 via-stone-50 to-white text-stone-900 font-display">
+  <header class="sticky top-0 z-40 border-b bg-white/70 backdrop-blur">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between">
+      <div class="flex items-center gap-2"><i data-lucide="leaf" class="w-5 h-5"></i><span class="font-semibold tracking-tight">Fungtional</span></div>
+      <nav class="hidden md:flex items-center gap-6 text-sm">
+        <a href="index.html" class="hover:opacity-70">Home</a>
+        <a href="benefits.html" class="hover:opacity-70">Benefits</a>
+        <a href="ingredients.html" class="hover:opacity-70">Ingredients</a>
+        <a href="how.html" class="hover:opacity-70">How to Use</a>
+        <a href="faq.html" class="hover:opacity-70">FAQ</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16">
+    <h1 class="text-3xl md:text-4xl font-bold tracking-tight">Reviews</h1>
+    <div class="grid md:grid-cols-3 gap-6 mt-6">
+      <div class="card p-6"><div class="flex text-amber-500">★★★★★</div><h4 class="mt-2 font-medium">“Perfect daily ritual.”</h4><p class="mt-1 text-sm text-stone-700">I swapped my afternoon coffee for the blend and feel steady, clear energy.</p></div>
+      <div class="card p-6"><div class="flex text-amber-500">★★★★★</div><h4 class="mt-2 font-medium">“Tastes great with oat milk.”</h4><p class="mt-1 text-sm text-stone-700">Earthy and smooth. Easy to add to my morning routine.</p></div>
+      <div class="card p-6"><div class="flex text-amber-500">★★★★★</div><h4 class="mt-2 font-medium">“Calm, focused energy.”</h4><p class="mt-1 text-sm text-stone-700">No jitters, just focus. Love it.</p></div>
+    </div>
+  </main>
+
+  <footer class="py-10 text-center text-xs text-stone-500">*These statements have not been evaluated by the FDA.</footer>
+</body>
+</html>
